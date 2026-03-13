@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Market Alerts | Oracle Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#d05bff",
+                        "surface-container-low": "#1a1a27",
+                        "surface-container": "#1f1e2b",
+                        "primary-fixed-dim": "#00dbe9",
+                        "surface": "#12121f",
+                        "outline-variant": "#3b494b",
+                        "inverse-primary": "#006970",
+                        "outline": "#849495",
+                        "on-tertiary-container": "#476464",
+                        "on-primary": "#00363a",
+                        "on-surface": "#e3e0f3",
+                        "background": "#050510",
+                        "tertiary-container": "#c1dfdf",
+                        "surface-dim": "#12121f",
+                        "secondary-fixed-dim": "#ecb1ff",
+                        "on-error": "#690005",
+                        "on-background": "#e3e0f3",
+                        "on-primary-fixed": "#002022",
+                        "on-secondary": "#520070",
+                        "tertiary-fixed-dim": "#aecccc",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "surface-tint": "#00dbe9",
+                        "on-primary-fixed-variant": "#004f54",
+                        "secondary-fixed": "#f9d8ff",
+                        "on-tertiary": "#193535",
+                        "on-primary-container": "#006970",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ddfcfc",
+                        "surface-container-highest": "#343341",
+                        "on-secondary-fixed": "#320046",
+                        "surface-variant": "#343341",
+                        "on-tertiary-fixed-variant": "#304b4c",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#b9cacb",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#7df4ff",
+                        "primary-container": "#00f0ff",
+                        "on-tertiary-fixed": "#022020",
+                        "surface-bright": "#383846",
+                        "on-secondary-container": "#480063",
+                        "tertiary-fixed": "#cae8e8",
+                        "inverse-surface": "#e3e0f3",
+                        "secondary": "#ecb1ff",
+                        "inverse-on-surface": "#2f2f3d",
+                        "surface-container-high": "#292936",
+                        "primary": "#dbfcff",
+                        "surface-container-lowest": "#0d0d19"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            font-family: 'Manrope', sans-serif;
+            color: #e3e0f3;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(31, 30, 43, 0.4);
+            backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid rgba(59, 73, 75, 0.15);
+        }
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(208, 91, 255, 0.08) 0%, transparent 40%);
+        }
+        .holographic-glow {
+            text-shadow: 0 0 12px rgba(0, 219, 233, 0.4);
+        }
+        .gauge-gradient {
+            background: conic-gradient(from 180deg at 50% 50%, #00f0ff 0deg, #d05bff 180deg, #00f0ff 360deg);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .mono-data {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<div class="aurora-bg"></div>
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 glass-panel px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">arrow_back</span>
+<h1 class="font-headline text-xl font-bold tracking-tight">Market Alerts</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">settings</span>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 pt-8 space-y-12">
+<!-- Hero: Neural Alert Intensity -->
+<section class="relative flex flex-col items-center justify-center py-12">
+<div class="relative w-72 h-72 flex items-center justify-center">
+<!-- Outer Ring -->
+<div class="absolute inset-0 rounded-full border border-outline-variant opacity-20 animate-pulse"></div>
+<!-- Gauge -->
+<div class="absolute inset-4 rounded-full p-[2px] gauge-gradient opacity-60">
+<div class="w-full h-full rounded-full bg-background flex flex-col items-center justify-center text-center p-8">
+<span class="text-xs font-label text-primary uppercase tracking-widest mb-1">Volatility Index</span>
+<span class="text-5xl font-headline font-bold holographic-glow mono-data">84.2</span>
+<span class="text-[10px] font-label text-secondary mt-2">HIGH INTENSITY</span>
+</div>
+</div>
+<!-- Decorative Particles -->
+<div class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full blur-[2px]"></div>
+<div class="absolute bottom-10 left-4 w-1 h-1 bg-secondary rounded-full blur-[1px]"></div>
+</div>
+<div class="mt-8 text-center space-y-2">
+<h2 class="font-headline text-2xl font-light">Neural Alert Intensity</h2>
+<p class="text-on-surface-variant text-sm max-w-xs mx-auto">Real-time network congestion and predictive volatility score across 42 high-cap assets.</p>
+</div>
+</section>
+<!-- Section 1: Active Triggers -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-lg font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim shadow-[0_0_8px_rgba(0,219,233,0.8)]"></span>
+                    Active Triggers
+                </h3>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-wider">3 Total Triggers</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group hover:bg-surface-container-high transition-all duration-500">
+<div class="absolute -top-12 -right-12 w-24 h-24 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative cursor-pointer border border-outline-variant/30">
+<div class="absolute right-1 top-1 w-3 h-3 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline text-sm text-on-surface-variant uppercase tracking-wide">BTC &gt; $100k</h4>
+<p class="mono-data text-2xl font-bold holographic-glow">$91,442.10</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/10 text-[10px] font-label text-on-surface-variant">
+                        UPDATED 2S AGO
+                    </div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group hover:bg-surface-container-high transition-all duration-500 md:translate-y-4">
+<div class="absolute -bottom-12 -left-12 w-24 h-24 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full relative cursor-pointer border border-outline-variant/30">
+<div class="absolute right-1 top-1 w-3 h-3 bg-secondary rounded-full"></div>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline text-sm text-on-surface-variant uppercase tracking-wide">Sentiment: Extreme Greed</h4>
+<p class="mono-data text-2xl font-bold text-secondary">88/100</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/10 text-[10px] font-label text-on-surface-variant">
+                        SOCIAL AGGREGATOR
+                    </div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group hover:bg-surface-container-high transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant">waves</span>
+<div class="w-10 h-5 bg-surface-container-low rounded-full relative cursor-pointer border border-outline-variant/30">
+<div class="absolute left-1 top-1 w-3 h-3 bg-outline rounded-full"></div>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline text-sm text-on-surface-variant uppercase tracking-wide">Whale Inflow &gt; 1k ETH</h4>
+<p class="mono-data text-2xl font-bold text-on-surface-variant/50">PAUSED</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/10 text-[10px] font-label text-on-surface-variant">
+                        ON-CHAIN MONITOR
+                    </div>
+</div>
+</div>
+</section>
+<!-- Section 2: Neural Condition Architect -->
+<section class="space-y-6">
+<h3 class="font-headline text-lg font-medium">Neural Condition Architect</h3>
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant/10">
+<!-- Step 1: Asset Selection -->
+<div class="p-8 space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-bold">01</span>
+<span class="text-xs font-label uppercase tracking-widest">Asset &amp; Metric</span>
+</div>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest border border-primary/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">attach_money</span>
+</div>
+<span class="text-sm font-medium">Asset Price</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors border border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-on-surface-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">bar_chart</span>
+</div>
+<span class="text-sm font-medium">Volume Spike</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors border border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-on-surface-variant/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">hub</span>
+</div>
+<span class="text-sm font-medium">On-chain Flux</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Step 2: Logic Matrix -->
+<div class="p-8 space-y-6 bg-surface-container-lowest/30">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-outline-variant text-on-surface flex items-center justify-center text-[10px] font-bold">02</span>
+<span class="text-xs font-label uppercase tracking-widest">Logic Matrix</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-4 rounded-xl border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/40 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">keyboard_double_arrow_up</span>
+<span class="text-[10px] font-label uppercase">Greater Than</span>
+</div>
+<div class="p-4 rounded-xl border border-primary bg-primary/5 flex flex-col items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-primary">keyboard_double_arrow_down</span>
+<span class="text-[10px] font-label uppercase">Less Than</span>
+</div>
+<div class="p-4 rounded-xl border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/40 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">percent</span>
+<span class="text-[10px] font-label uppercase">Change %</span>
+</div>
+<div class="p-4 rounded-xl border border-outline-variant/20 flex flex-col items-center gap-2 hover:border-primary/40 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">analytics</span>
+<span class="text-[10px] font-label uppercase">Deviation</span>
+</div>
+</div>
+</div>
+<!-- Step 3: Threshold Input -->
+<div class="p-8 space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-outline-variant text-on-surface flex items-center justify-center text-[10px] font-bold">03</span>
+<span class="text-xs font-label uppercase tracking-widest">Threshold</span>
+</div>
+<div class="space-y-4">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-primary py-6 text-4xl mono-data font-bold holographic-glow text-center focus:ring-0 focus:outline-none placeholder-outline-variant/50" type="text" value="65,000.00"/>
+<div class="absolute -bottom-1 left-0 w-full h-[2px] bg-primary blur-sm opacity-50"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label text-on-surface-variant uppercase pt-2">
+<span>Current Price: $68,231</span>
+<span>-4.73% Range</span>
+</div>
+<button class="w-full mt-6 py-4 bg-gradient-to-r from-primary-fixed-dim to-primary-container text-on-primary-fixed font-headline font-bold uppercase tracking-widest rounded-xl hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all">
+                                Synthesize Alert
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Notification Synthesis -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<h3 class="font-headline text-lg font-medium">Notification Synthesis</h3>
+<div class="glass-panel p-6 rounded-xl space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/50 border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<span class="text-sm">Mobile Push Broadcast</span>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-on-primary rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/50 border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">diversity_1</span>
+<span class="text-sm">Neural Sync (Direct Interface)</span>
+</div>
+<div class="w-12 h-6 bg-surface-container-highest rounded-full relative">
+<div class="absolute left-1 top-1 w-4 h-4 bg-outline rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<h3 class="font-headline text-lg font-medium text-error">Emergency Protocols</h3>
+<div class="glass-panel p-6 rounded-xl border-error/20 bg-error-container/5">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error">lock_reset</span>
+</div>
+<div>
+<p class="text-sm font-bold">Emergency Kill-switch</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Automated Asset Liquidation</p>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Execute a full position exit if alert intensity crosses the 95th percentile threshold.</p>
+<button class="w-full py-3 border border-error/50 text-error font-label text-xs uppercase tracking-widest rounded-lg hover:bg-error-container/20 transition-all">
+                        Configure Protocol
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<div class="fixed bottom-24 right-8 z-50">
+<button class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_8px_32px_rgba(0,240,255,0.3)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 glass-panel border-t border-outline-variant/10 px-6 py-3">
+<div class="max-w-md mx-auto flex justify-between items-center">
+<div class="flex flex-col items-center gap-1 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">monitoring</span>
+<span class="text-[10px] font-label text-on-surface-variant group-hover:text-primary">Markets</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">account_balance_wallet</span>
+<span class="text-[10px] font-label text-on-surface-variant group-hover:text-primary">Portfolio</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<div class="relative">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+<span class="text-[10px] font-label text-primary">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">newspaper</span>
+<span class="text-[10px] font-label text-on-surface-variant group-hover:text-primary">News</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">person</span>
+<span class="text-[10px] font-label text-on-surface-variant group-hover:text-primary">Profile</span>
+</div>
+</div>
+</nav>
+</body></html>

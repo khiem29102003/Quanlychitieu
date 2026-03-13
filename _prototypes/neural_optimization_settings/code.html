@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neural Settings - Oracle Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#ecb1ff",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#aecccc",
+                        "on-primary-fixed": "#002022",
+                        "surface-container-lowest": "#0d0d19",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-primary-container": "#006970",
+                        "surface-bright": "#383846",
+                        "surface-dim": "#12121f",
+                        "surface-container-highest": "#343341",
+                        "surface-variant": "#343341",
+                        "primary-fixed-dim": "#00dbe9",
+                        "tertiary-fixed": "#cae8e8",
+                        "outline": "#849495",
+                        "inverse-surface": "#e3e0f3",
+                        "inverse-primary": "#006970",
+                        "background": "#050510",
+                        "on-background": "#e3e0f3",
+                        "surface-tint": "#00dbe9",
+                        "on-surface": "#e3e0f3",
+                        "tertiary-container": "#c1dfdf",
+                        "on-tertiary-fixed-variant": "#304b4c",
+                        "surface": "#12121f",
+                        "secondary-container": "#d05bff",
+                        "inverse-on-surface": "#2f2f3d",
+                        "primary-container": "#00f0ff",
+                        "tertiary": "#ddfcfc",
+                        "primary-fixed": "#7df4ff",
+                        "on-secondary-fixed": "#320046",
+                        "on-surface-variant": "#b9cacb",
+                        "on-secondary-container": "#480063",
+                        "secondary": "#ecb1ff",
+                        "on-tertiary": "#193535",
+                        "primary": "#dbfcff",
+                        "error-container": "#93000a",
+                        "on-primary": "#00363a",
+                        "secondary-fixed": "#f9d8ff",
+                        "on-tertiary-container": "#476464",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "on-tertiary-fixed": "#022020",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1a1a27",
+                        "on-secondary": "#520070",
+                        "outline-variant": "#3b494b",
+                        "surface-container": "#1f1e2b",
+                        "surface-container-high": "#292936"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            overflow-x: hidden;
+        }
+        .aurora-blur {
+            position: fixed;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .glass-panel {
+            background: rgba(13, 13, 25, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        .glass-slider::-webkit-slider-runnable-track {
+            background: rgba(31, 30, 43, 0.8);
+            height: 4px;
+            border-radius: 2px;
+        }
+        .glass-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+            margin-top: -6px;
+            cursor: pointer;
+        }
+        .neo-gradient-text {
+            background: linear-gradient(135deg, #dbfcff 0%, #00f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+<!-- Aurora Backgrounds -->
+<div class="aurora-blur w-[500px] h-[500px] bg-primary top-[-10%] left-[-10%] rounded-full"></div>
+<div class="aurora-blur w-[600px] h-[600px] bg-secondary-container bottom-[-20%] right-[-10%] rounded-full"></div>
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 px-6 py-4 flex items-center justify-between glass-panel border-b-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6bsHv8AdDqdlqN6Z6_yJkdlMRXKlKLSJJK_PpBzyolSS6_5QuZWc8fKHYKU90JrapKprpMQeWP-AORelICWA_Vg7dJGvcYbkPClt4wiYJek6GNBAPmiOg3zwkbDdErQ_sMymLGoCluSsYdVuwtg-L4lE0KE6Ev1TeFOyrXlR-Jhv5orQ0eWkr18Kx6z6Zoaa-xjybFUQEhJQCbGPiRQPoy855O8APNw7K4DIbXmicNBhmlwm1Me5iV12zLN7PAOJpF2XiNH2Y_753"/>
+</div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-on-surface">Neural Settings</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12 pb-32">
+<!-- Hero Section: Title & Branding -->
+<div class="mb-16">
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-mono text-primary text-sm tracking-widest uppercase">System Protocol</span>
+<div class="h-[1px] flex-grow bg-gradient-to-r from-primary/30 to-transparent"></div>
+</div>
+<h2 class="font-headline text-6xl font-bold neo-gradient-text leading-tight">Oracle Finance<br/><span class="text-on-surface/50 font-light">Neural Optimization</span></h2>
+</div>
+<div class="asymmetric-grid">
+<!-- Left Column: Primary Logic & Precision -->
+<div class="space-y-8">
+<!-- AI Logic Profile -->
+<section class="glass-panel p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary/20 text-4xl">psychology</span>
+</div>
+<h3 class="font-headline text-lg font-medium mb-6 flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#00f0ff]"></span>
+                        AI Logic Profile
+                    </h3>
+<div class="bg-surface-container-lowest p-1 rounded-full flex border border-outline-variant/30">
+<button class="flex-1 py-3 px-4 rounded-full font-label text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">Conservative</button>
+<button class="flex-1 py-3 px-4 rounded-full font-label text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">Balanced</button>
+<button class="flex-1 py-3 px-4 rounded-full font-label text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">Aggressive</button>
+<button class="flex-1 py-3 px-4 rounded-full font-label text-sm font-bold bg-primary text-on-primary-fixed shadow-[0_0_15px_rgba(0,240,255,0.4)]">Oracle Mode</button>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant font-light max-w-md">Oracle Mode synchronizes your assets with real-time deep-web sentiment analysis and quantum-predictive flow.</p>
+</section>
+<!-- Neural Precision Sliders -->
+<section class="glass-panel p-8 rounded-xl">
+<h3 class="font-headline text-lg font-medium mb-8">Neural Precision</h3>
+<div class="space-y-10">
+<!-- Slider Item 1 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-label text-sm text-on-surface-variant tracking-wider uppercase">Risk Tolerance</label>
+<span class="font-mono text-primary text-lg">0.82<span class="text-xs opacity-50 ml-1">σ</span></span>
+</div>
+<input class="w-full glass-slider appearance-none bg-transparent" type="range" value="82"/>
+</div>
+<!-- Slider Item 2 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-label text-sm text-on-surface-variant tracking-wider uppercase">Predictive Depth</label>
+<span class="font-mono text-primary text-lg">14<span class="text-xs opacity-50 ml-1">LY</span></span>
+</div>
+<input class="w-full glass-slider appearance-none bg-transparent" type="range" value="65"/>
+</div>
+<!-- Slider Item 3 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-label text-sm text-on-surface-variant tracking-wider uppercase">Processing Power</label>
+<span class="font-mono text-primary text-lg">94<span class="text-xs opacity-50 ml-1">%</span></span>
+</div>
+<input class="w-full glass-slider appearance-none bg-transparent" type="range" value="94"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Autonomy & Health -->
+<div class="space-y-8">
+<!-- System Health Visualization -->
+<section class="glass-panel p-8 rounded-xl bg-gradient-to-br from-surface-container-highest/20 to-transparent">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="font-headline text-lg font-medium">Neural Sync</h3>
+<p class="font-mono text-xs text-secondary-fixed-dim">Uptime: 99.999%</p>
+</div>
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#00f0ff] animate-pulse"></div>
+</div>
+<div class="relative h-32 flex items-center justify-center">
+<!-- Abstract Waveform Visualization -->
+<div class="absolute inset-0 flex items-center justify-around px-4">
+<div class="w-1 bg-primary/20 h-12 rounded-full"></div>
+<div class="w-1 bg-primary/40 h-20 rounded-full"></div>
+<div class="w-1 bg-primary/60 h-28 rounded-full"></div>
+<div class="w-1 bg-primary h-16 rounded-full"></div>
+<div class="w-1 bg-primary/70 h-24 rounded-full"></div>
+<div class="w-1 bg-primary/40 h-10 rounded-full"></div>
+<div class="w-1 bg-primary/10 h-14 rounded-full"></div>
+</div>
+<span class="font-mono text-4xl text-on-surface font-light z-10 tracking-tighter">98.4<span class="text-xl opacity-30">hz</span></span>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="text-xs font-mono text-on-surface-variant">NODE: 0x4F92...E2</span>
+<span class="text-xs font-mono text-secondary">ACTIVE PROTOCOL</span>
+</div>
+</section>
+<!-- Autonomous Execution -->
+<section class="glass-panel p-8 rounded-xl">
+<h3 class="font-headline text-lg font-medium mb-6">Autonomous Systems</h3>
+<div class="space-y-6">
+<!-- Toggle Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10">
+<div>
+<p class="font-label text-sm font-medium">Auto-Rebalancing</p>
+<p class="text-xs text-on-surface-variant">Real-time asset equilibrium</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/20 peer-checked:after:shadow-[0_0_8px_#00f0ff]"></div>
+</label>
+</div>
+<!-- Toggle Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10">
+<div>
+<p class="font-label text-sm font-medium">Smart Tax Harvesting</p>
+<p class="text-xs text-on-surface-variant">Algorithmic loss optimization</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/20 peer-checked:after:shadow-[0_0_8px_#00f0ff]"></div>
+</label>
+</div>
+<!-- Toggle Item 3 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10 opacity-60">
+<div>
+<p class="font-label text-sm font-medium">Neural Governance</p>
+<p class="text-xs text-on-surface-variant">Auto-vote on DAO proposals</p>
+</div>
+<label class="relative inline-flex items-center cursor-not-allowed">
+<input class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-outline after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-8 z-50">
+<button class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-[0_0_20px_rgba(0,240,255,0.5)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 glass-panel border-t border-outline-variant/20 z-40">
+<div class="max-w-md mx-auto flex justify-between px-6 py-4">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label text-[10px] tracking-widest uppercase">Wealth</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">timeline</span>
+<span class="font-label text-[10px] tracking-widest uppercase">Forecast</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="font-label text-[10px] tracking-widest uppercase">Analytic</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-[10px] tracking-widest uppercase">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Background Decoration Grid -->
+<div class="fixed inset-0 pointer-events-none z-[-2] opacity-5">
+<div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, #00f0ff 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+</body></html>

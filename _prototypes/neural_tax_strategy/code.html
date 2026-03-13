@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neural Tax Strategy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#002022",
+              "on-error-container": "#ffdad6",
+              "on-surface-variant": "#b9cacb",
+              "on-secondary": "#520070",
+              "secondary-fixed": "#f9d8ff",
+              "tertiary": "#ddfcfc",
+              "on-primary-fixed-variant": "#004f54",
+              "surface-dim": "#12121f",
+              "on-tertiary": "#193535",
+              "error-container": "#93000a",
+              "primary-fixed": "#7df4ff",
+              "surface": "#12121f",
+              "secondary": "#ecb1ff",
+              "on-surface": "#e3e0f3",
+              "primary-fixed-dim": "#00dbe9",
+              "surface-container-highest": "#343341",
+              "secondary-container": "#d05bff",
+              "on-tertiary-fixed-variant": "#304b4c",
+              "error": "#ffb4ab",
+              "inverse-surface": "#e3e0f3",
+              "tertiary-container": "#c1dfdf",
+              "outline-variant": "#3b494b",
+              "outline": "#849495",
+              "inverse-primary": "#006970",
+              "on-secondary-fixed-variant": "#75009e",
+              "on-error": "#690005",
+              "surface-container-low": "#1a1a27",
+              "on-background": "#e3e0f3",
+              "surface-container": "#1f1e2b",
+              "tertiary-fixed-dim": "#aecccc",
+              "secondary-fixed-dim": "#ecb1ff",
+              "primary": "#dbfcff",
+              "on-tertiary-fixed": "#022020",
+              "surface-bright": "#383846",
+              "primary-container": "#00f0ff",
+              "inverse-on-surface": "#2f2f3d",
+              "on-tertiary-container": "#476464",
+              "on-secondary-container": "#480063",
+              "background": "#12121f",
+              "surface-variant": "#343341",
+              "on-primary-container": "#006970",
+              "on-secondary-fixed": "#320046",
+              "on-primary": "#00363a",
+              "surface-tint": "#00dbe9",
+              "tertiary-fixed": "#cae8e8",
+              "surface-container-lowest": "#0d0d19",
+              "surface-container-high": "#292936"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Space Grotesk"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(208, 91, 255, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+            color: #e3e0f3;
+        }
+        .glass-panel {
+            background: rgba(13, 13, 25, 0.6);
+            backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid rgba(59, 73, 75, 0.15);
+        }
+        .hologram-glow {
+            filter: drop-shadow(0 0 15px rgba(0, 219, 233, 0.4));
+        }
+        .mono-glow {
+            text-shadow: 0 0 8px rgba(0, 219, 233, 0.3);
+        }
+        .aurora-blur {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 glass-panel border-b-0">
+<div class="px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-headline font-bold text-lg tracking-tight">Neural Tax Strategy</h1>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="px-6 py-8 pb-32 space-y-12 max-w-lg mx-auto relative">
+<div class="aurora-blur top-20 -left-20"></div>
+<div class="aurora-blur bottom-0 -right-20" style="background: radial-gradient(circle, rgba(208, 91, 255, 0.1) 0%, transparent 70%);"></div>
+<!-- Section 1: Tax Liability Hologram -->
+<section class="relative">
+<div class="flex flex-col items-center text-center">
+<div class="relative w-64 h-64 mb-8">
+<!-- Fake Hologram SVG -->
+<div class="absolute inset-0 flex items-center justify-center hologram-glow">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Outer Ring (Total Exposure) -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(0, 240, 255, 0.1)" stroke-width="4"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="url(#cyan-gradient)" stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round" stroke-width="4"></circle>
+<!-- Inner Ring (Optimization Potential) -->
+<circle cx="50" cy="50" fill="none" r="35" stroke="rgba(208, 91, 255, 0.1)" stroke-width="6"></circle>
+<circle cx="50" cy="50" fill="none" r="35" stroke="url(#purple-gradient)" stroke-dasharray="220" stroke-dashoffset="120" stroke-linecap="round" stroke-width="6"></circle>
+<defs>
+<lineargradient id="cyan-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#00f0ff;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#00dbe9;stop-opacity:1"></stop>
+</lineargradient>
+<lineargradient id="purple-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#d05bff;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#ecb1ff;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[10px] uppercase tracking-[0.2em] text-outline font-headline">Annual Exposure</span>
+<span class="font-headline text-4xl font-bold text-primary mono-glow tabular-nums">$42,805</span>
+<div class="mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-secondary font-mono text-sm">-$12,400 Pot.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline text-2xl font-light">Optimization Node Active</h2>
+<p class="text-sm text-outline max-w-xs mx-auto">Oracle has identified 4 high-probability tax-saving vectors for the current fiscal cycle.</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Harvesting Matrix -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-lg font-medium tracking-wide">Harvesting Matrix</h3>
+<span class="text-xs font-mono text-primary opacity-60">REFRESH_SYNC: OK</span>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Card 1 -->
+<div class="glass-panel p-5 rounded-xl border-l-2 border-l-primary/30 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="token">token</span>
+</div>
+<div>
+<p class="text-xs text-outline font-headline tracking-wider uppercase">TSLA Node</p>
+<p class="font-mono text-error font-medium">-$4,210.40</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-outline uppercase mb-1">Tax Credit</p>
+<p class="font-mono text-primary-fixed-dim mono-glow font-bold">+$1,263.12</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-5 rounded-xl border-l-2 border-l-secondary/30 flex items-center justify-between translate-x-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="currency_bitcoin">currency_bitcoin</span>
+</div>
+<div>
+<p class="text-xs text-outline font-headline tracking-wider uppercase">BTC Core</p>
+<p class="font-mono text-error font-medium">-$8,150.00</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-outline uppercase mb-1">Tax Credit</p>
+<p class="font-mono text-primary-fixed-dim mono-glow font-bold">+$2,445.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Strategic Allocation -->
+<section class="space-y-6">
+<h3 class="font-headline text-lg font-medium tracking-wide">Strategic Re-Allocation</h3>
+<div class="space-y-4">
+<!-- Strategy Card 1 -->
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3">
+<span class="material-symbols-outlined text-primary-container opacity-40" data-icon="bolt">bolt</span>
+</div>
+<h4 class="font-headline font-semibold text-primary mb-2">Relocate High-Yield Assets</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Move dividend-heavy nodes from <span class="text-on-surface underline decoration-primary/30">Taxable Wallet</span> to <span class="text-on-surface underline decoration-secondary/30">Roth-IRA Node</span> to mitigate 15% drag.</p>
+<div class="mt-4 pt-4 border-t border-outline-variant/10 flex justify-between items-center">
+<span class="text-[10px] font-mono uppercase tracking-widest text-outline">Efficiency Gain</span>
+<span class="text-primary font-mono">+4.2% APY</span>
+</div>
+</div>
+<!-- Strategy Card 2 -->
+<div class="glass-panel p-6 rounded-xl">
+<h4 class="font-headline font-semibold text-secondary mb-2">Municipal Bond Substitution</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Swap $50k Corporate Bonds for Triple-Exempt Muni-Links to eliminate Federal tax exposure.</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 rounded-lg bg-surface-container-highest text-xs font-headline uppercase tracking-widest hover:bg-surface-bright transition-colors border border-outline-variant/20">Analyze Risk</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Actions -->
+<div class="pt-4 flex gap-4">
+<button class="flex-1 h-14 bg-gradient-to-br from-primary to-primary-container rounded-xl flex items-center justify-center gap-2 group transition-all active:scale-95 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary-fixed group-hover:rotate-12 transition-transform" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline font-bold text-on-primary-fixed tracking-wide">Optimize All</span>
+</button>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 z-50">
+<button class="w-14 h-14 rounded-full bg-primary-container text-on-primary-fixed shadow-[0_0_20px_rgba(0,240,255,0.4)] flex items-center justify-center hover:scale-105 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 glass-panel border-t-0 py-3 px-6 z-50">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-outline" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-[10px] font-headline text-outline">Portfolio</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="text-[10px] font-headline text-primary-fixed-dim">Analytic</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-outline" data-icon="storefront">storefront</span>
+<span class="text-[10px] font-headline text-outline">Market</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-outline" data-icon="swap_horiz">swap_horiz</span>
+<span class="text-[10px] font-headline text-outline">Trade</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-outline" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-headline text-outline">Oracle</span>
+</div>
+</div>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-30">
+<div class="absolute top-[20%] right-[-5%] w-96 h-96 bg-secondary blur-[120px] rounded-full mix-blend-screen"></div>
+<div class="absolute bottom-[10%] left-[-10%] w-[500px] h-[500px] bg-primary blur-[150px] rounded-full mix-blend-screen"></div>
+</div>
+</body></html>

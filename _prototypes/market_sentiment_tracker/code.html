@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Oracle Finance - Market Sentiment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#aecccc",
+                        "on-primary": "#00363a",
+                        "secondary-container": "#d05bff",
+                        "inverse-surface": "#e3e0f3",
+                        "error": "#ffb4ab",
+                        "primary-container": "#00f0ff",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-on-surface": "#2f2f3d",
+                        "surface-container-high": "#292936",
+                        "on-primary-fixed-variant": "#004f54",
+                        "primary": "#dbfcff",
+                        "on-error": "#690005",
+                        "secondary": "#ecb1ff",
+                        "on-surface": "#e3e0f3",
+                        "background": "#050510",
+                        "surface-container": "#1f1e2b",
+                        "outline": "#849495",
+                        "surface-bright": "#383846",
+                        "primary-fixed": "#7df4ff",
+                        "surface-container-low": "#1a1a27",
+                        "secondary-fixed": "#f9d8ff",
+                        "outline-variant": "#3b494b",
+                        "secondary-fixed-dim": "#ecb1ff",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-primary-fixed": "#002022",
+                        "on-primary-container": "#006970",
+                        "tertiary-fixed": "#cae8e8",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "surface-container-lowest": "#0d0d19",
+                        "on-tertiary-fixed": "#022020",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006970",
+                        "on-tertiary-container": "#476464",
+                        "surface-variant": "#343341",
+                        "tertiary": "#ddfcfc",
+                        "on-background": "#e3e0f3",
+                        "surface-tint": "#00dbe9",
+                        "on-secondary": "#520070",
+                        "tertiary-container": "#c1dfdf",
+                        "on-tertiary-fixed-variant": "#304b4c",
+                        "on-secondary-container": "#480063",
+                        "on-secondary-fixed": "#320046",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#193535",
+                        "surface-dim": "#12121f",
+                        "surface-container-highest": "#343341",
+                        "surface": "#12121f"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 219, 233, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(208, 91, 255, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .cyber-glass {
+            background: rgba(18, 18, 31, 0.6);
+            backdrop-filter: blur(24px) saturate(150%);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .ghost-border {
+            border: 1px solid rgba(59, 73, 75, 0.15);
+        }
+        .aurora-glow {
+            filter: blur(60px);
+            opacity: 0.3;
+        }
+        .gauge-mask {
+            clip-path: polygon(0 100%, 0 0, 100% 0, 100% 100%, 80% 100%, 50% 50%, 20% 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased overflow-x-hidden">
+<!-- Header Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 cyber-glass border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="menu">menu</span>
+<h1 class="font-headline text-xl font-bold tracking-tight text-primary">Market Sentiment</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto space-y-8">
+<!-- Hero Section: The Pulse Gauge -->
+<section class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 cyber-glass p-8 rounded-full ghost-border relative overflow-hidden flex flex-col items-center justify-center min-h-[400px]">
+<!-- Background Glow -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none"></div>
+<!-- 3D Style Gauge Visual -->
+<div class="relative w-80 h-40 flex items-end justify-center">
+<!-- Gauge Arc -->
+<div class="absolute bottom-0 w-80 h-80 rounded-full border-[12px] border-surface-container-highest" style="clip-path: inset(0 0 50% 0);"></div>
+<div class="absolute bottom-0 w-80 h-80 rounded-full border-[12px] border-primary-container/30" style="clip-path: inset(0 0 50% 0); filter: blur(4px);"></div>
+<!-- Needle Light Beam -->
+<div class="absolute bottom-0 left-1/2 w-1 h-40 bg-gradient-to-t from-primary-container to-transparent origin-bottom rotate-[65deg] shadow-[0_0_20px_#00f0ff]"></div>
+<!-- Center Display -->
+<div class="text-center z-10 mb-[-10px]">
+<p class="font-mono text-7xl font-bold text-primary tracking-tighter">84</p>
+<p class="font-headline text-sm uppercase tracking-widest text-primary-container mt-2">Extreme Greed</p>
+</div>
+</div>
+<div class="mt-12 flex justify-between w-full max-w-sm px-4">
+<span class="font-mono text-xs text-on-surface-variant">FEAR</span>
+<div class="flex gap-1">
+<div class="h-1 w-8 bg-error/20 rounded-full"></div>
+<div class="h-1 w-8 bg-surface-container-highest rounded-full"></div>
+<div class="h-1 w-8 bg-surface-container-highest rounded-full"></div>
+<div class="h-1 w-8 bg-primary-container rounded-full shadow-[0_0_8px_#00f0ff]"></div>
+</div>
+<span class="font-mono text-xs text-primary-fixed-dim">GREED</span>
+</div>
+</div>
+<!-- Side Commentary (Asymmetrical) -->
+<div class="lg:col-span-5 space-y-6">
+<div class="cyber-glass p-6 rounded-xl ghost-border border-l-4 border-l-primary-container">
+<h2 class="font-headline text-lg font-semibold mb-2">Oracle Insight</h2>
+<p class="text-on-surface-variant leading-relaxed">The <span class="text-primary-fixed">Market Pulse</span> has reached critical velocity. Whale accumulation patterns in the Asian corridor correlate with historical 12% upside volatility. Monitor liquidity thresholds.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="surface-container-lowest p-4 rounded-xl ghost-border">
+<span class="text-xs text-on-surface-variant block mb-1">Volatility VIX</span>
+<span class="font-mono text-lg text-primary">12.44</span>
+</div>
+<div class="surface-container-lowest p-4 rounded-xl ghost-border">
+<span class="text-xs text-on-surface-variant block mb-1">Momentum</span>
+<span class="font-mono text-lg text-secondary">+8.2%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Neural Sentiment Analysis Grid -->
+<section class="space-y-6">
+<h3 class="font-headline text-2xl font-light tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+                Neural Sentiment Analysis
+            </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="cyber-glass p-6 rounded-xl ghost-border group hover:bg-surface-container-high transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline font-medium">Neural Crypto</h4>
+<span class="font-mono text-primary-fixed-dim text-sm">Bullish 78%</span>
+</div>
+<div class="h-16 w-full relative mb-4">
+<img class="w-full h-full object-cover opacity-50 rounded-lg filter hue-rotate-180" data-alt="Neon blue abstract glowing line graph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwJeMo36kA9kl2ztYK35NCvXx4tki8OsqoybfBAMsGEHMcZF98LSurSZrpW5Xvhl7rIPUSOI34OVCSR1z65e4Tz4BFSlWTveqogF2NYKq1ADNY5x4n5Vwm5c7E1_0Kehz29PmpUGmoM_DxEWijnPtL2XiWYtIRXz73BGEwxVujFn_Tle177rfYSr553Mtz6hLsyQCNs8usVayQOmTUd88AMIpFkJIIMP9DhP6ZIjLY20VJrsvGdSKFaGLt-MK6WTsxwsYEHN_cLYCh"/>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Quantum analysis suggests strong accumulation phase in top 10 altcoins.</p>
+</div>
+<!-- Card 2 -->
+<div class="cyber-glass p-6 rounded-xl ghost-border group hover:bg-surface-container-high transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline font-medium">Global Equities</h4>
+<span class="font-mono text-secondary text-sm">Neutral 52%</span>
+</div>
+<div class="h-16 w-full relative mb-4">
+<img class="w-full h-full object-cover opacity-50 rounded-lg filter saturate-50" data-alt="Soft purple abstract wavy digital lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGooEZldrzHf77gBRpmGZpbR1ES08810w8ar3BbcBFtdZbwvOfXNxXvPoze2-OZn2x6-C7aL8KftchLWxB1LHTHZ9P8rYxz0UPwgzQzVxxcxE2-QEJ-OCYeR7OqJx_KlyJnY5xSlGyJ1_mNpnLIsgMhDLhfOQypAToWkWksh9Woe_9145L6KN-BJGASD0A8h5e6ELf_K25KbEQ7oOQqek8jzF6bObR-uzORtnpi31P1oSNWTq4xfK7JjvYLvvC6xKzUy-OiqiMMK4J"/>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Macro sentiment remains cautious amidst tightening liquidity cycles.</p>
+</div>
+<!-- Card 3 -->
+<div class="cyber-glass p-6 rounded-xl ghost-border group hover:bg-surface-container-high transition-all duration-500">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline font-medium">Tech Sector</h4>
+<span class="font-mono text-primary text-sm">Bullish 91%</span>
+</div>
+<div class="h-16 w-full relative mb-4">
+<img class="w-full h-full object-cover opacity-50 rounded-lg" data-alt="Vibrant cyan holographic circuit patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgb9kfkIGNtd5JnGolcFKe0HDykWEn0NdV6XUOcvHGzbs5NOJP9SK4dYKVgwYnQ10HheJTy-yoYZvNJop-eO6HmBSraZ0wYVp46uKB33LE8ujpq4v5dppf7sNdtOia2uFiZUr-QNU_kuKh7L142wAqNiYqgZqjykZBYA0JRJOjOI1SofYIcuTnPuwDIjoY-tBzvniNY-eua8n1EDtQtfdusuyps5AktrOg4n7vf55n5QdY834iGeoc61FubgvyeXljNJm4wWjydqmB"/>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">AI demand surge driving explosive positive social mentions.</p>
+</div>
+</div>
+</section>
+<!-- Sentiment Matrix -->
+<section class="cyber-glass rounded-xl ghost-border overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10">
+<h3 class="font-headline text-xl">Sentiment Matrix</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="surface-container-low">
+<th class="px-6 py-4 font-label text-xs uppercase tracking-widest text-on-surface-variant">Source</th>
+<th class="px-6 py-4 font-label text-xs uppercase tracking-widest text-on-surface-variant">Vibe</th>
+<th class="px-6 py-4 font-label text-xs uppercase tracking-widest text-on-surface-variant">Strength</th>
+<th class="px-6 py-4 font-label text-xs uppercase tracking-widest text-on-surface-variant">Timestamp</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="groups">groups</span>
+<span class="font-medium">Social Hubs</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-2 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff]"></span>
+                                    Bullish
+                                </span>
+</td>
+<td class="px-6 py-5 font-mono">High</td>
+<td class="px-6 py-5 text-on-surface-variant text-sm">2m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="news">news</span>
+<span class="font-medium">Global News</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-2 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant/30"></span>
+                                    Neutral
+                                </span>
+</td>
+<td class="px-6 py-5 font-mono">Medium</td>
+<td class="px-6 py-5 text-on-surface-variant text-sm">14m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="water_drop">water_drop</span>
+<span class="font-medium">Whale Activity</span>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-2 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff]"></span>
+                                    Bullish
+                                </span>
+</td>
+<td class="px-6 py-5 font-mono">Extreme</td>
+<td class="px-6 py-5 text-on-surface-variant text-sm">1h ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-[0_0_30px_rgba(0,240,255,0.4)] z-50 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary-fixed text-3xl" data-icon="psychology">psychology</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 cyber-glass border-t border-outline-variant/10 px-4 py-3">
+<div class="flex justify-around items-center max-w-lg mx-auto">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label text-[10px] uppercase">Portfolio</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label text-[10px] uppercase">Analytic</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label text-[10px] uppercase">Market</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-label text-[10px] uppercase">Trade</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label text-[10px] uppercase">Oracle</span>
+</div>
+</div>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed top-1/4 -left-20 w-96 h-96 aurora-glow bg-primary-container rounded-full pointer-events-none"></div>
+<div class="fixed bottom-1/4 -right-20 w-96 h-96 aurora-glow bg-secondary-container rounded-full pointer-events-none"></div>
+</body></html>

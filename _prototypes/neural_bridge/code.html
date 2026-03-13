@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neural Bridge - Oracle Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#12121f",
+              "secondary-container": "#d05bff",
+              "on-primary-fixed-variant": "#004f54",
+              "surface-container-low": "#1a1a27",
+              "on-tertiary-fixed-variant": "#304b4c",
+              "inverse-primary": "#006970",
+              "primary": "#dbfcff",
+              "on-surface": "#e3e0f3",
+              "tertiary-fixed-dim": "#aecccc",
+              "surface-container-highest": "#343341",
+              "on-secondary": "#520070",
+              "primary-fixed-dim": "#00dbe9",
+              "on-tertiary-container": "#476464",
+              "error": "#ffb4ab",
+              "on-background": "#e3e0f3",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed-variant": "#75009e",
+              "on-error": "#690005",
+              "inverse-surface": "#e3e0f3",
+              "surface-container": "#1f1e2b",
+              "tertiary-fixed": "#cae8e8",
+              "surface": "#12121f",
+              "error-container": "#93000a",
+              "on-surface-variant": "#b9cacb",
+              "on-secondary-container": "#480063",
+              "on-primary-fixed": "#002022",
+              "on-secondary-fixed": "#320046",
+              "on-tertiary-fixed": "#022020",
+              "background": "#050510",
+              "secondary": "#ecb1ff",
+              "primary-fixed": "#7df4ff",
+              "surface-container-lowest": "#0d0d19",
+              "surface-variant": "#343341",
+              "tertiary-container": "#c1dfdf",
+              "surface-tint": "#00dbe9",
+              "primary-container": "#00f0ff",
+              "surface-bright": "#383846",
+              "secondary-fixed": "#f9d8ff",
+              "tertiary": "#ddfcfc",
+              "inverse-on-surface": "#2f2f3d",
+              "on-primary-container": "#006970",
+              "on-tertiary": "#193535",
+              "surface-container-high": "#292936",
+              "secondary-fixed-dim": "#ecb1ff",
+              "outline": "#849495",
+              "on-primary": "#00363a",
+              "outline-variant": "#3b494b"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Space Grotesk"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(208, 91, 255, 0.05) 0%, transparent 40%);
+        }
+        .cyber-glass {
+            background: rgba(26, 26, 39, 0.4);
+            backdrop-filter: blur(24px) saturate(150%);
+            border: 1px solid rgba(132, 148, 149, 0.15);
+        }
+        .glow-border-primary {
+            box-shadow: 0 0 15px rgba(0, 219, 233, 0.1), inset 0 0 1px rgba(0, 219, 233, 0.3);
+        }
+        .holographic-glow {
+            text-shadow: 0 0 8px rgba(0, 219, 233, 0.5);
+        }
+        .liquid-gradient {
+            background: linear-gradient(135deg, #dbfcff 0%, #00f0ff 100%);
+        }
+        .aurora-bg {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 px-6 py-4 cyber-glass border-b-0">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed-dim">menu</span>
+<h1 class="font-headline text-xl font-bold tracking-tight">Neural Bridge</h1>
+</div>
+<div class="flex items-center gap-4 cyber-glass px-4 py-2 rounded-full border-primary/20">
+<span class="font-mono text-sm text-primary-fixed-dim">0.428 ETH</span>
+<span class="material-symbols-outlined text-primary-fixed-dim">account_balance_wallet</span>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-4 py-8 relative">
+<!-- Aurora Background Elements -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container aurora-bg rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-container aurora-bg rounded-full"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Asset & Network Selection -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Asset Selection Panel -->
+<section class="cyber-glass p-6 rounded-xl glow-border-primary">
+<label class="font-label text-xs uppercase tracking-widest text-outline mb-4 block">Select Asset</label>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/20 hover:border-primary/40 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" data-weight="fill">psychology</span>
+</div>
+<div>
+<div class="font-headline font-semibold text-lg">Neural Ether</div>
+<div class="text-xs text-outline">NETH</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-mono text-sm holographic-glow">12.450</div>
+<div class="text-xs text-outline">Balance</div>
+</div>
+</div>
+</section>
+<!-- Network Bridge Selector -->
+<section class="cyber-glass p-6 rounded-xl">
+<label class="font-label text-xs uppercase tracking-widest text-outline mb-4 block">Bridge Path</label>
+<div class="flex flex-col gap-4 relative">
+<!-- Source -->
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/20">
+<span class="text-[10px] text-outline mb-1 block uppercase">Source</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim">token</span>
+<span class="font-headline font-medium">Ethereum Mainnet</span>
+</div>
+</div>
+<!-- Connection Line -->
+<div class="flex justify-center -my-2 relative z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-primary/30 flex items-center justify-center shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm">swap_vert</span>
+</div>
+</div>
+<!-- Destination -->
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/20">
+<span class="text-[10px] text-outline mb-1 block uppercase">Destination</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">polyline</span>
+<span class="font-headline font-medium">Polygon L2</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Oracle Insight -->
+<section class="cyber-glass p-4 rounded-xl border-secondary/20 bg-secondary/5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" data-weight="fill">auto_awesome</span>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label font-bold text-sm text-secondary">ORACLE ANALYSIS</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/20 text-[10px] text-secondary border border-secondary/30">SECURE</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                Bridge health is optimal (98.4%). Liquidity depth on Polygon is sufficient for current volume.
+                            </p>
+<div class="mt-2 flex gap-4">
+<div class="text-[10px] text-outline">Security Score: <span class="text-secondary font-mono">AAA</span></div>
+<div class="text-[10px] text-outline">Congestion: <span class="text-secondary font-mono">Low</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Visualization & Controls -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Liquidity Path Visualization (Bento Style) -->
+<section class="cyber-glass rounded-2xl p-8 relative overflow-hidden min-h-[400px] flex items-center justify-center">
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<!-- Abstract Pattern -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="grad1" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--primary);stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:var(--secondary);stop-opacity:0.2"></stop>
+</lineargradient>
+</defs>
+<path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="url(#grad1)" stroke-width="0.1"></path>
+<path d="M0,60 Q25,40 50,60 T100,60" fill="none" stroke="url(#grad1)" stroke-width="0.1"></path>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col items-center w-full max-w-2xl">
+<div class="flex justify-between w-full items-center mb-12">
+<!-- Node 1 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl cyber-glass border-primary/40 flex items-center justify-center transform rotate-45 shadow-2xl shadow-primary/20">
+<span class="material-symbols-outlined -rotate-45 text-primary text-3xl">hub</span>
+</div>
+<span class="font-mono text-[10px] uppercase text-outline mt-4">Ether Node</span>
+</div>
+<!-- Animated Path -->
+<div class="flex-grow mx-4 relative h-0.5 bg-gradient-to-r from-primary/50 via-secondary/50 to-primary/50">
+<div class="absolute -top-1 left-0 w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary"></div>
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 cyber-glass px-3 py-1 rounded-full border-primary/20">
+<span class="text-[10px] font-mono text-primary-fixed-dim">Routing...</span>
+</div>
+</div>
+<!-- Node 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl cyber-glass border-secondary/40 flex items-center justify-center transform rotate-45 shadow-2xl shadow-secondary/20">
+<span class="material-symbols-outlined -rotate-45 text-secondary text-3xl">memory</span>
+</div>
+<span class="font-mono text-[10px] uppercase text-outline mt-4">Polygon Relay</span>
+</div>
+</div>
+<!-- Path Details Card -->
+<div class="grid grid-cols-3 gap-4 w-full">
+<div class="cyber-glass p-4 rounded-xl border-primary/10 flex flex-col items-center">
+<span class="text-[10px] text-outline mb-1 uppercase">Slippage</span>
+<span class="font-mono text-primary-fixed-dim">0.02%</span>
+</div>
+<div class="cyber-glass p-4 rounded-xl border-primary/10 flex flex-col items-center">
+<span class="text-[10px] text-outline mb-1 uppercase">Nodes</span>
+<span class="font-mono text-primary-fixed-dim">14 Active</span>
+</div>
+<div class="cyber-glass p-4 rounded-xl border-primary/10 flex flex-col items-center">
+<span class="text-[10px] text-outline mb-1 uppercase">Reliability</span>
+<span class="font-mono text-primary-fixed-dim">99.9%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Gas & Speed Optimizer + Initiate Button -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Gas Optimizer -->
+<section class="cyber-glass p-6 rounded-2xl">
+<div class="flex justify-between items-center mb-6">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Speed Optimizer</label>
+<span class="font-mono text-primary-fixed-dim text-sm">~4.5 mins</span>
+</div>
+<div class="relative py-4">
+<div class="h-1 w-full bg-surface-container-highest rounded-full">
+<div class="h-1 w-2/3 liquid-gradient rounded-full relative">
+<div class="absolute -right-2 -top-1.5 w-4 h-4 rounded-full bg-white shadow-lg shadow-primary"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4">
+<span class="text-[10px] text-outline">ECO</span>
+<span class="text-[10px] text-primary-fixed-dim font-bold">BALANCED</span>
+<span class="text-[10px] text-outline">INSTANT</span>
+</div>
+</div>
+<div class="mt-6 flex justify-between items-end">
+<div>
+<span class="text-[10px] text-outline uppercase">Est. Gas Fee</span>
+<div class="font-mono text-xl holographic-glow text-primary">$12.45</div>
+</div>
+<span class="material-symbols-outlined text-outline">info</span>
+</div>
+</section>
+<!-- Initiate Action -->
+<section class="flex flex-col gap-4">
+<button class="flex-grow liquid-gradient rounded-2xl flex flex-col items-center justify-center p-6 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-2xl shadow-primary/20 group">
+<span class="font-headline font-black text-on-primary-fixed tracking-tighter text-xl mb-1">INITIATE NEURAL BRIDGE</span>
+<span class="text-[10px] text-on-primary-fixed/70 uppercase tracking-widest font-bold">Authorized via Oracle Security</span>
+<div class="mt-4 flex gap-2">
+<span class="material-symbols-outlined text-on-primary-fixed animate-pulse">lock</span>
+</div>
+</button>
+<div class="flex justify-between px-2">
+<span class="text-[10px] text-outline">Max: 100.0 ETH</span>
+<span class="text-[10px] text-outline">Min: 0.001 ETH</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<footer class="mt-auto cyber-glass border-t-0 py-3 px-6 pb-8 lg:pb-3">
+<nav class="max-w-md mx-auto flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">account_balance</span>
+<span class="font-label text-[10px] text-outline group-hover:text-primary">Portfolio</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">trending_up</span>
+<span class="font-label text-[10px] text-outline group-hover:text-primary">Market</span>
+</a>
+<a class="flex flex-col items-center gap-1 relative" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-weight="fill">swap_calls</span>
+<span class="font-label text-[10px] text-primary-fixed-dim">Bridge</span>
+<div class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_8px_rgba(0,219,233,1)]"></div>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">auto_awesome</span>
+<span class="font-label text-[10px] text-outline group-hover:text-primary">Oracle</span>
+</a>
+</nav>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-surface-container-highest border border-primary/30 flex items-center justify-center shadow-2xl shadow-black group overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl relative z-10">psychology</span>
+</button>
+</body></html>

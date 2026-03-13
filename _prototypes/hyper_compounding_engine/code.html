@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hyper-Compounding Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#dbfcff",
+                        "on-tertiary-fixed-variant": "#304b4c",
+                        "surface-bright": "#383846",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ecb1ff",
+                        "surface": "#12121f",
+                        "on-surface-variant": "#b9cacb",
+                        "surface-container-highest": "#343341",
+                        "surface-container": "#1f1e2b",
+                        "tertiary-fixed-dim": "#aecccc",
+                        "on-background": "#e3e0f3",
+                        "on-primary": "#00363a",
+                        "surface-tint": "#00dbe9",
+                        "error": "#ffb4ab",
+                        "primary-container": "#00f0ff",
+                        "on-tertiary-fixed": "#022020",
+                        "surface-dim": "#12121f",
+                        "secondary-fixed-dim": "#ecb1ff",
+                        "on-error": "#690005",
+                        "primary-fixed": "#7df4ff",
+                        "tertiary-fixed": "#cae8e8",
+                        "on-secondary-fixed": "#320046",
+                        "outline": "#849495",
+                        "secondary-container": "#d05bff",
+                        "on-secondary": "#520070",
+                        "surface-variant": "#343341",
+                        "outline-variant": "#3b494b",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-tertiary-container": "#476464",
+                        "tertiary": "#ddfcfc",
+                        "surface-container-low": "#1a1a27",
+                        "on-tertiary": "#193535",
+                        "inverse-on-surface": "#2f2f3d",
+                        "background": "#050510",
+                        "on-surface": "#e3e0f3",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-primary-fixed": "#002022",
+                        "on-secondary-fixed-variant": "#75009e",
+                        "on-primary-container": "#006970",
+                        "on-secondary-container": "#480063",
+                        "surface-container-lowest": "#0d0d19",
+                        "surface-container-high": "#292936",
+                        "tertiary-container": "#c1dfdf",
+                        "inverse-surface": "#e3e0f3",
+                        "secondary-fixed": "#f9d8ff",
+                        "inverse-primary": "#006970",
+                        "error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #050510;
+            color: #e3e0f3;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(31, 30, 43, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(59, 73, 75, 0.15);
+        }
+        .vortex-glow {
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(5, 5, 16, 0) 70%);
+        }
+        .aurora-blur {
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+        .mono-glow {
+            text-shadow: 0 0 10px rgba(0, 219, 233, 0.5);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050510; }
+        ::-webkit-scrollbar-thumb { background: #3b494b; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col pb-24">
+<!-- Background Elements -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-container aurora-blur rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary-container aurora-blur rounded-full opacity-20"></div>
+</div>
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 px-6 py-4 flex items-center justify-between glass border-b-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User professional portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWMkE7dEnIJwq0f0XwtqepVMrQj3jk_Mtrb0E3YI7M_1_qqHgRu5NZiFI81PYG0RLVGjHEKJDXfViQXExk1lK8ctGAPM36-qKBtO3_zn-eNY1Fqbdmbd9jCuVGe8_3gv_AX7oWD6RteHtiPmJEj24bkAKwo32tKDIsZsYka9cOWHB0XfoBMqShbTU8a_Um1WWppQ6RYnzgdN9lzMhEoJZv4ivwDnFDAV0uLHRP6o83h4HjA9uSUlP2s7IqdLttdMo30NpWrPdnPb_U"/>
+</div>
+<h1 class="font-headline font-bold text-xl tracking-tight text-on-surface">Dashboard</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-6 py-8 max-w-7xl mx-auto w-full space-y-12">
+<!-- Compounding Vortex Hero Section -->
+<section class="relative py-12 flex flex-col items-center justify-center text-center overflow-visible">
+<div class="absolute inset-0 vortex-glow -z-10"></div>
+<!-- The Vortex Core Visualization -->
+<div class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
+<!-- Outer Rings -->
+<div class="absolute inset-0 border-[1px] border-primary/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-8 border-[1px] border-secondary/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+<div class="absolute inset-16 border-[1px] border-surface-tint/20 rounded-full"></div>
+<!-- Center Data -->
+<div class="z-10 flex flex-col items-center">
+<span class="font-label text-xs uppercase tracking-[0.4em] text-primary-fixed-dim mb-2">Live Compounding Rate</span>
+<div class="font-mono text-5xl md:text-7xl font-bold tracking-tighter text-primary mono-glow">
+                        14.2<span class="text-3xl opacity-60">%</span>
+</div>
+<span class="font-headline text-on-surface-variant mt-2 text-sm">APY AGGREGATED</span>
+</div>
+<!-- Abstract Gradient Swirl -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-container/20 to-secondary-container/10 rounded-full blur-3xl"></div>
+</div>
+<div class="mt-8 glass px-6 py-3 rounded-full flex items-center gap-3 border-outline-variant/30">
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim shadow-[0_0_8px_#00dbe9]"></div>
+<span class="font-label text-sm tracking-widest uppercase">Recursive Engine Active</span>
+</div>
+</section>
+<!-- Bento Grid: Yield Loops & Parameters -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Active Yield Loops (Asymmetrical Panel) -->
+<div class="md:col-span-8 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-headline text-lg font-medium tracking-wide">Active Yield Loops</h2>
+<span class="font-label text-xs text-on-surface-variant opacity-60">3 STREAMS ENGAGED</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="glass p-6 rounded-xl hover:bg-surface-container-highest/40 transition-all border-l-4 border-l-primary-fixed-dim">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline text-base font-semibold">ETH Staking Loop</h3>
+<p class="text-xs text-on-surface-variant mt-1">Lido + RocketPool Alpha</p>
+</div>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input checked="" class="sr-only peer" id="toggle1" type="checkbox"/>
+<label class="block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer border border-outline-variant/20 peer-checked:bg-primary-container transition-colors" for="toggle1"></label>
+<span class="absolute top-1 left-1 bg-white w-3 h-3 rounded-full transition-transform duration-200 ease-in peer-checked:translate-x-5"></span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-wider">Current Yield</p>
+<p class="font-mono text-xl text-primary">6.84%</p>
+</div>
+<div class="w-24 h-8 bg-surface-container-lowest rounded overflow-hidden">
+<div class="w-full h-full bg-gradient-to-r from-primary-container/10 via-primary-container/40 to-primary-container/10" style="clip-path: polygon(0% 80%, 10% 40%, 20% 60%, 30% 20%, 40% 50%, 50% 30%, 60% 70%, 70% 40%, 80% 60%, 90% 10%, 100% 50%, 100% 100%, 0% 100%);"></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass p-6 rounded-xl hover:bg-surface-container-highest/40 transition-all border-l-4 border-l-secondary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline text-base font-semibold">Stablecoin Liquidity</h3>
+<p class="text-xs text-on-surface-variant mt-1">USDC-USDT Curve Pair</p>
+</div>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input checked="" class="sr-only peer" id="toggle2" type="checkbox"/>
+<label class="block overflow-hidden h-5 rounded-full bg-surface-container-high cursor-pointer border border-outline-variant/20 peer-checked:bg-primary-container transition-colors" for="toggle2"></label>
+<span class="absolute top-1 left-1 bg-white w-3 h-3 rounded-full transition-transform duration-200 ease-in peer-checked:translate-x-5"></span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-wider">Current Yield</p>
+<p class="font-mono text-xl text-secondary">22.10%</p>
+</div>
+<div class="w-24 h-8 bg-surface-container-lowest rounded overflow-hidden">
+<div class="w-full h-full bg-gradient-to-r from-secondary/10 via-secondary/40 to-secondary/10" style="clip-path: polygon(0% 50%, 15% 70%, 30% 40%, 45% 80%, 60% 20%, 75% 50%, 90% 30%, 100% 60%, 100% 100%, 0% 100%);"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Velocity Parameters Slider Card -->
+<div class="glass p-8 rounded-xl space-y-8">
+<h3 class="font-headline text-base font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-lg">tune</span>
+                        Velocity Parameters
+                    </h3>
+<div class="space-y-6">
+<!-- Slider 1 -->
+<div class="space-y-4">
+<div class="flex justify-between text-sm">
+<label class="text-on-surface-variant font-medium">Compounding Frequency</label>
+<span class="font-mono text-primary">Every 12h</span>
+</div>
+<div class="relative w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-[60%] bg-primary-fixed-dim shadow-[0_0_12px_rgba(0,219,233,0.4)]"></div>
+<div class="absolute left-[60%] top-[-4px] w-3 h-3 bg-white rounded-full shadow-lg border-2 border-primary-fixed-dim"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant/50 font-label tracking-widest uppercase">
+<span>Slow</span>
+<span>Real-time</span>
+</div>
+</div>
+<!-- Slider 2 -->
+<div class="space-y-4">
+<div class="flex justify-between text-sm">
+<label class="text-on-surface-variant font-medium">Re-investment Ratio</label>
+<span class="font-mono text-primary">85%</span>
+</div>
+<div class="relative w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-[85%] bg-primary-fixed-dim shadow-[0_0_12px_rgba(0,219,233,0.4)]"></div>
+<div class="absolute left-[85%] top-[-4px] w-3 h-3 bg-white rounded-full shadow-lg border-2 border-primary-fixed-dim"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant/50 font-label tracking-widest uppercase">
+<span>Conservative</span>
+<span>Max Alpha</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Oracle Sidebar -->
+<div class="md:col-span-4 space-y-6">
+<div class="glass p-6 rounded-xl border-t-2 border-t-primary-container h-full flex flex-col">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline font-semibold text-primary-container">Oracle Insight</h3>
+</div>
+<div class="flex-1 space-y-6">
+<p class="text-sm leading-relaxed text-on-surface/80">
+                            Current network congestion is low. Increasing <span class="text-primary-fixed-dim font-mono">Compounding Frequency</span> to 6-hour intervals will net an additional <span class="text-primary-fixed-dim font-mono">0.42% APY</span> while maintaining gas-efficiency.
+                        </p>
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-secondary">Projected 30D Growth</span>
+</div>
+<p class="font-mono text-2xl text-on-surface">$14,204.88</p>
+<p class="text-xs text-on-surface-variant mt-1">+1.4% from baseline</p>
+</div>
+</div>
+<button class="mt-8 w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-headline font-bold rounded-xl transition-all hover:opacity-90 active:scale-95 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                        Apply AI Strategy
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (JSON definition: medium_h-56px, icon: smart_toy) -->
+<div class="fixed bottom-24 right-6 z-40">
+<button class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform border border-white/20">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (JSON definition) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 glass border-t border-outline-variant/10 px-6 py-2">
+<div class="max-w-md mx-auto flex justify-between items-center">
+<!-- Portfolio -->
+<button class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label text-[10px] tracking-tighter">Portfolio</span>
+</button>
+<!-- Analytics -->
+<button class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label text-[10px] tracking-tighter">Analytics</span>
+</button>
+<!-- Market -->
+<button class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label text-[10px] tracking-tighter">Market</span>
+</button>
+<!-- Trade -->
+<button class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label text-[10px] tracking-tighter">Trade</span>
+</button>
+<!-- Oracle (Active) -->
+<button class="flex flex-col items-center gap-1 py-1 text-primary-fixed-dim transition-colors relative">
+<div class="absolute -top-1 w-1 h-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label text-[10px] tracking-tighter">Oracle</span>
+</button>
+</div>
+</nav>
+</body></html>
